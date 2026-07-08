@@ -1,5 +1,3 @@
-# Connecting to the Crazy Egg MCP Server
-
 The Crazy Egg MCP server lets you use Crazy Egg directly from AI assistants and agent tools like Claude, ChatGPT, Cursor, and VS Code. Once connected, your AI assistant can start conversations with the Crazy Egg harness, send it requests, and retrieve results — all without leaving your chat or editor.
 
 **Server URL:**
@@ -9,6 +7,19 @@ https://mcp.crazyegg.com/mcp
 ```
 
 The server uses the [Model Context Protocol (MCP)](https://modelcontextprotocol.io), an open standard supported by most major AI clients, over streamable HTTP.
+
+## Before you connect: a note on access and permissions
+
+When you connect the MCP server, you log in with a Crazy Egg account. **The connection can do anything that account can do.** The AI assistant acts as that user — so it sees the same data and can take the same actions the user could take by logging into Crazy Egg directly.
+
+This matters because AI assistants can take actions on your behalf. If you connect using your **owner or admin account**, the assistant has full access to your Crazy Egg data and can perform potentially destructive actions (for example, changing settings or deleting things) — the same as if someone were signed in as you.
+
+**Consider connecting with a limited-permission user instead.** A simple way to stay safe is to create a separate Crazy Egg user with only the permissions you actually need, and connect with that user rather than your main account. For example:
+
+- Create a **read-only user** if you only want the assistant to look at data and reports, not change anything. This is the safest option for most people.
+- Create a user with access to **only the sites or features** the assistant needs, so it can't reach the rest of your account.
+
+You can create these users in your Crazy Egg account settings, then use that user's login when you complete the connection steps below. You can revoke access at any time by removing the connector in your client's settings, and you can also disable or delete the user in Crazy Egg.
 
 ## Authentication
 
@@ -29,7 +40,7 @@ Access is scoped to your Crazy Egg account. You can revoke access at any time fr
 2. Click **Add custom connector**.
 3. Enter a name (e.g. `Crazy Egg`) and the server URL: `https://mcp.crazyegg.com/mcp`.
 4. Click **Add**, then **Connect**, and complete the Crazy Egg login in the browser window that opens.
-5. In a chat, make sure the Crazy Egg connector is enabled in the tools/search-and-tools menu.
+5. In a chat, make sure the Crazy Egg connector is enabled. Go to the "+" button in the lower-left hand side of the chat and then to the **Connectors** submenu.
 
 ### Claude Desktop
 
@@ -43,7 +54,7 @@ Claude Desktop shares the same Connectors settings as Claude.ai:
 
 Run the following in your terminal:
 
-```bash
+```
 claude mcp add --transport http crazyegg https://mcp.crazyegg.com/mcp
 ```
 
@@ -51,7 +62,7 @@ Then, inside a Claude Code session, run `/mcp` and select **crazyegg** to authen
 
 ### Cursor
 
-1. Open **Cursor Settings → MCP** and choose **Add new MCP server**, or edit `~/.cursor/mcp.json` (or `.cursor/mcp.json` in your project) directly:
+Open **Cursor Settings → MCP** and choose **Add new MCP server**, or edit `~/.cursor/mcp.json` (or `.cursor/mcp.json` in your project) directly:
 
 ```json
 {
@@ -63,11 +74,11 @@ Then, inside a Claude Code session, run `/mcp` and select **crazyegg** to authen
 }
 ```
 
-2. Cursor will prompt you to authenticate; complete the login in your browser.
+Cursor will prompt you to authenticate; complete the login in your browser.
 
 ### VS Code (GitHub Copilot)
 
-1. Open the Command Palette and run **MCP: Add Server**, choose **HTTP**, and enter the server URL. Or add it to `.vscode/mcp.json` in your workspace:
+Open the Command Palette and run **MCP: Add Server**, choose **HTTP**, and enter the server URL. Or add it to `.vscode/mcp.json` in your workspace:
 
 ```json
 {
@@ -80,16 +91,18 @@ Then, inside a Claude Code session, run `/mcp` and select **crazyegg** to authen
 }
 ```
 
-2. Start the server from the MCP view or when prompted, and complete the browser login.
+Start the server from the MCP view or when prompted, and complete the browser login.
 
 ### ChatGPT
 
-Custom MCP connectors in ChatGPT require a plan that supports connectors and, in some cases, enabling developer mode.
+In ChatGPT, custom MCP connections are called **Apps** (ChatGPT renamed "connectors" to "apps"). Adding your own requires a paid plan that supports apps and **Developer mode** to be enabled; on Business and Enterprise/Edu workspaces, an admin may need to enable it.
 
-1. Go to **Settings → Connectors** (enable **Developer mode** under Advanced settings if custom connectors aren't shown).
-2. Click **Create** / **Add custom connector**.
-3. Enter a name and the server URL: `https://mcp.crazyegg.com/mcp`, with **OAuth** as the authentication method.
-4. Complete the Crazy Egg login when prompted, then enable the connector in your conversation's tools menu.
+1. Go to **Settings → Apps**.
+2. Open **Advanced settings** and enable **Developer mode** (this is what lets you add custom apps).
+3. Back on the Apps screen, click **Create** (this button only appears when Developer mode is on).
+4. Enter a name (e.g. `Crazy Egg`) and the server URL: `https://mcp.crazyegg.com/mcp`, with **OAuth** as the authentication method.
+5. Check the box acknowledging the risks of custom apps, then click **Create**.
+6. Complete the Crazy Egg login when prompted, then enable the app in your conversation's tools menu.
 
 ### Windsurf
 
@@ -123,6 +136,27 @@ Add the server to `~/.gemini/settings.json`:
 
 Restart Gemini CLI and run `/mcp auth crazyegg` to complete the browser login.
 
+### Perplexity
+
+Custom remote connectors are available on Perplexity's paid plans (Pro, Max, and Enterprise). On Enterprise, an admin may first need to allow members to add custom connectors.
+
+1. Open your **Account settings → Connectors** (or **All settings**), then click **+ Custom connector**.
+2. Choose **Remote**.
+3. Enter a name (e.g. `Crazy Egg`) and the MCP server URL: `https://mcp.crazyegg.com/mcp`. Under Advanced settings, set **Transport** to **Streamable HTTP** and **Authentication** to **OAuth**.
+4. Check the box acknowledging the risks of custom connectors, then click **Add**.
+5. Click the connector card to start the authentication flow, and complete the Crazy Egg login in your browser.
+6. In a thread, open the **+** / sources menu and make sure the Crazy Egg connector is enabled.
+
+### Microsoft Copilot
+
+Microsoft 365 Copilot connects to custom MCP servers through **Copilot Studio**, where you add the server as a tool on an agent. (There's no paste-a-URL box in the standalone Copilot chat — it goes through Copilot Studio, and your tenant admin may need to permit custom MCP servers.)
+
+1. In **Copilot Studio**, open (or create) an agent and go to the **Tools** page.
+2. Select **Add a tool → New tool → Model Context Protocol**.
+3. Enter a name (e.g. `Crazy Egg`) and the server URL: `https://mcp.crazyegg.com/mcp`, using the **Streamable HTTP** transport and **OAuth** for authentication. Then create the tool.
+4. Create a connection when prompted and complete the Crazy Egg login, then select **Add and configure** to add the server to your agent.
+5. Publish the agent (and make it available in the Microsoft 365 Copilot channel) so you can use it in Copilot.
+
 ### Other clients
 
 Any MCP client that supports remote servers over streamable HTTP with OAuth should work. Add `https://mcp.crazyegg.com/mcp` as a remote/HTTP MCP server and complete the browser login when prompted. Because the server supports Dynamic Client Registration, no client ID or secret needs to be configured.
@@ -134,7 +168,7 @@ Once connected, your AI assistant has access to the following tools. You general
 ### Chat lifecycle
 
 | Tool | Description |
-|---|---|
+| --- | --- |
 | `ce_chat_start` | Starts a new Crazy Egg harness chat, creating a conversation. Returns a `chatId` that must be passed to all subsequent chat tools. Optional: `harnessId` (default `"default"`), `requestId`. |
 | `ce_chat_message` | Sends a user message to an existing chat. Requires `chatId` and `message`. Optional: `harnessId`, `cursor` (sequence cursor from a prior poll, for incremental polling after sending), `requestId`. |
 | `ce_chat_poll` | Polls a chat for progress updates. Returns new completed entries after the cursor, plus `active_step` for in-progress work. Call repeatedly until `processing_status` is `"idle"`. Requires `chatId`. Optional: `cursor` (default `0`). |
@@ -142,7 +176,7 @@ Once connected, your AI assistant has access to the following tools. You general
 ### Chat inspection and history
 
 | Tool | Description |
-|---|---|
+| --- | --- |
 | `ce_chat_list` | Lists Crazy Egg chats for a harness. Use this to discover `chatId`s. Optional: `harnessId`, `limit`, `cursor`. |
 | `ce_chat_retrieve` | Retrieves the full history for an existing chat. Requires `chatId`. |
 | `ce_chat_list_steps` | Lists all steps for an existing chat. Requires `chatId`. |
@@ -151,7 +185,7 @@ Once connected, your AI assistant has access to the following tools. You general
 ### Low-level API
 
 | Tool | Description |
-|---|---|
+| --- | --- |
 | `ce_harness_request` | Makes a raw HTTP request to the Crazy Egg harness API directly. Optional: `method` (default `"POST"`), `path` (e.g. `/chats`, `/files/:id/download-url`), `body`, `headers`, `query`. Intended for advanced use cases not covered by the higher-level tools. |
 
 ## How a typical request flows
@@ -166,8 +200,6 @@ When you ask your assistant to do something with Crazy Egg, it will typically:
 Follow-up questions can be sent to the same chat, so context is preserved across a conversation.
 
 ## Example prompts
-
-Try asking your assistant things like:
 
 - "Start a new Crazy Egg chat and ask it to …"
 - "List my recent Crazy Egg chats."
